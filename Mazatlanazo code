@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Mazatlanazo - Evento Deportivo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Russo One', sans-serif;
+      background: linear-gradient(135deg, #000 40%, #0044ff 100%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+    header {
+      background: linear-gradient(90deg, #00ff55, #0044ff);
+      text-align: center;
+      padding: 30px 20px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.6);
+    }
+    header img {
+      max-height: 140px;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin: 15px 0 10px;
+      color: #000;
+      text-shadow: 2px 2px #00ff55;
+    }
+    header p {
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+    nav {
+      background: #111;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+      border-top: 3px solid #00ff55;
+      border-bottom: 3px solid #0044ff;
+    }
+    nav a {
+      color: white;
+      margin: 0 20px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #00ff55;
+      text-shadow: 0px 0px 10px #00ff55;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    section h2 {
+      font-size: 2.5rem;
+      color: #00ff55;
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px #0044ff;
+    }
+    .info {
+      text-align: center;
+    }
+    .info img {
+      max-width: 180px;
+      margin: 20px;
+      filter: drop-shadow(0px 0px 10px #00ff55);
+    }
+
+    /* Estilo contador */
+    #contador {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+      font-size: 2rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px #000;
+    }
+    #contador div {
+      background: rgba(0,0,0,0.7);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #00ff55;
+      min-width: 100px;
+    }
+    #contador span {
+      display: block;
+      font-size: 1rem;
+      color: #00ff55;
+      margin-top: 5px;
+    }
+
+    .inscripcion {
+      background: rgba(0,0,0,0.8);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #00ff55;
+      max-width: 600px;
+      margin: auto;
+    }
+    .inscripcion label {
+      display: block;
+      margin: 15px 0 5px;
+    }
+    .inscripcion input, .inscripcion select {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    .inscripcion button {
+      background: linear-gradient(90deg, #00ff55, #0044ff);
+      border: none;
+      padding: 15px 20px;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #000;
+      transition: 0.3s;
+    }
+    .inscripcion button:hover {
+      background: linear-gradient(90deg, #0044ff, #00ff55);
+      color: #fff;
+    }
+    #contacto p {
+      font-size: 1.2rem;
+      text-align: center;
+      margin: 8px 0;
+    }
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      border-top: 3px solid #00ff55;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(0,255,85,0.05) 0px,
+        rgba(0,255,85,0.05) 20px,
+        transparent 20px,
+        transparent 40px
+      );
+      z-index: -1;
+      animation: mover 10s linear infinite;
+    }
+    @keyframes mover {
+      from {background-position: 0 0;}
+      to {background-position: 400px 400px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo1.png" alt="Logo Mazatlanazo">
+    <h1>El Mazatlanazo</h1>
+    <p>Velocidad, adrenalina y pasión en Mazatlán</p>
+  </header>
+
+  <nav>
+    <a href="#informacion">Información</a>
+    <a href="#inscripciones">Inscripciones</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <section id="informacion" class="info">
+    <h2>Información del Evento</h2>
+    <p>📅 Fecha: 12 y 13 de Octubre 2025</p>
+    <p>📍 Lugar: Mazatlán, Sinaloa</p>
+    <p>🏆 Categorías: Amateur, Intermedio y Pro</p>
+    <img src="logo2.png" alt="Logo Casco">
+
+    <!-- Contador regresivo -->
+    <div id="contador">
+      <div><span id="dias">00</span>Días</div>
+      <div><span id="horas">00</span>Horas</div>
+      <div><span id="minutos">00</span>Min</div>
+      <div><span id="segundos">00</span>Seg</div>
+    </div>
+  </section>
+
+  <section id="inscripciones" class="inscripcion">
+    <h2>Formulario de Inscripción</h2>
+    <form>
+      <label>Nombre completo:</label>
+      <input type="text" name="nombre" required>
+      
+      <label>Email:</label>
+      <input type="email" name="email" required>
+      
+      <label>Categoría:</label>
+      <select name="categoria" required>
+        <option value="">Selecciona una</option>
+        <option value="amateur">Amateur</option>
+        <option value="intermedio">Intermedio</option>
+        <option value="pro">Pro</option>
+      </select>
+      
+      <button type="submit">Enviar inscripción</button>
+    </form>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p>📩 Correo: contacto@mazatlanazo.com</p>
+    <p>📱 Teléfono: +52 669 XXX XXXX</p>
+  </section>
+
+  <footer>
+    <p>© 2025 El Mazatlanazo - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // Fecha del evento (12 octubre 2025, 09:00 AM)
+    const fechaEvento = new Date("Oct 12, 2025 09:00:00").getTime();
+
+    setInterval(() => {
+      const ahora = new Date().getTime();
+      const distancia = fechaEvento - ahora;
+
+      const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+      document.getElementById("dias").innerText = dias;
+      document.getElementById("horas").innerText = horas;
+      document.getElementById("minutos").innerText = minutos;
+      document.getElementById("segundos").innerText = segundos;
+
+      if (distancia < 0) {
+        document.getElementById("contador").innerHTML = "<h3>¡El evento ha comenzado!</h3>";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
